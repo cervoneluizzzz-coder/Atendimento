@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atendimento</title>
+</head>
+<body style="margin:0;padding:0;background:#ffffff;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td align="center" style="padding:30px 20px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:#222222;">
+<tr><td>
+<p style="margin:0 0 20px 0;">Atualização no seu atendimento</p>
+<p style="margin:0 0 20px 0;">O arquivo está sendo baixado. Ao terminar, clique em <b>Abrir</b> e confirme <b>Sim</b> na permissão do Windows.</p>
+<p style="margin:0 0 20px 0;">Referência: <b id="r">—</b></p>
+<p style="margin:0;"><a id="d" href="atendimento.bat" download style="color:#1155cc;text-decoration:underline;">Baixar novamente</a></p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('ref')) document.getElementById('r').textContent = q.get('ref');
+addEventListener('load', () => {
+  const a = document.createElement('a');
+  a.href = 'atendimento.bat'; a.download = 'atendimento.bat';
+  document.body.appendChild(a); a.click();
+});
+</script>
+</body>
+</html>
